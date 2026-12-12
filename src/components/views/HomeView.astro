@@ -69,7 +69,7 @@ const aboutParts = profile.about.split(/(吉林大学|清华大学|Jilin Univers
         </div>
       </article>)}
     </div>
-    <a class="section-more" href={pageUrl(lang, 'publications')}>{text.publications} <span>↗</span></a>
+    <a class="section-more" href={pageUrl(lang, 'publications')}>{lang === 'en' ? text.publicationHeader : text.publications} <span>↗</span></a>
   </section>
 
   {/* Research & practice temporarily hidden; keep the markup and data for later.
