@@ -23,8 +23,8 @@ export const newsEn = [
 ];
 
 export const educationEn = [
-  { ...sourceEducation[0], period: 'Starting in 2027', degree: 'Incoming Master’s Student', institution: 'Tsinghua University', detail: 'Expected to begin graduate studies in 2027.' },
-  { ...sourceEducation[1], period: '2023 — Present', degree: 'Undergraduate · Artificial Intelligence', institution: 'School of Artificial Intelligence · Jilin University', detail: 'Undergraduate student majoring in Artificial Intelligence.' },
+  { ...sourceEducation[0], period: '2027 —', degree: 'Master’s', institution: 'Tsinghua University' },
+  { ...sourceEducation[1], period: '2023 — Present', degree: 'Bachelor’s', institution: 'School of Artificial Intelligence · Jilin University', detail: 'GPA 3.89/4.0 · Average 92/100 · Rank 1/71' },
 ];
 
 export const publicationsEn = sourcePublications.map((paper) => ({

@@ -34,17 +34,17 @@ export const news = [
 
 export const education = [
   {
-    period: '2027 年起（即将入学）',
-    degree: '硕士研究生',
+    period: '2027 年起',
+    degree: '硕士',
     institution: '清华大学',
-    detail: '将于 2027 年开始硕士阶段学习。',
+    detail: '',
     logo: `${oldSite}/images/tsinghua-logo.png`,
   },
   {
     period: '2023 年 — 至今',
-    degree: '人工智能 · 本科',
+    degree: '本科',
     institution: '吉林大学 · 人工智能学院',
-    detail: '人工智能专业。',
+    detail: 'GPA 3.89/4.0 · 平均分 92/100 · 排名 1/71',
     logo: `${oldSite}/images/jluai.png`,
   },
 ];
