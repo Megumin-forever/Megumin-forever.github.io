@@ -49,7 +49,7 @@ export const projectsEn = sourceProjects.map((project) => ({
 }));
 
 export const experienceEn = sourceExperience.map((exp) => ({
-  ...exp, period: '2026 — Present', title: 'Research Intern', place: 'Tsinghua University', detail: 'Research internship at Tsinghua University.',
+  ...exp, period: '2026 — Present', title: 'Research Intern', place: 'Tsinghua University', detail: 'Research internship at Tsinghua University.', logoAlt: 'Department of Electronic Engineering, Tsinghua University',
 }));
 
 const awardNames: Record<string, string> = {

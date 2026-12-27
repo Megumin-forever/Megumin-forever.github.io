@@ -115,7 +115,7 @@ export const projects = [
 ];
 
 export const experience = [
-  { period: '2026 年 — 至今', title: '科研实习生', place: '清华大学', detail: '在清华大学开展科研实习。' },
+  { period: '2026 年 — 至今', title: '科研实习生', place: '清华大学', detail: '在清华大学开展科研实习。', logo: '/images/tsinghua-ee.png', logoAlt: '清华大学电子工程系' },
 ];
 
 export const awards = [

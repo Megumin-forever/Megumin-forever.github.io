@@ -85,7 +85,7 @@ const aboutParts = profile.about.split(/(吉林大学|清华大学|Jilin Univers
   <section class="content-section" id="experience">
     <div class="section-heading"><span class="section-number">04 / JOURNEY</span><h2>{text.experience} <em>{text.experienceEn}</em></h2></div>
     <div class="timeline">
-      {experience.map((item) => <article class="timeline-entry"><span class="timeline-point"></span><p class="item-date">{item.period}</p><h3>{item.title}</h3><p class="timeline-place">{item.place}</p><p>{item.detail}</p></article>)}
+      {experience.map((item) => <article class="timeline-entry"><span class="timeline-point"></span><p class="item-date">{item.period}</p><h3>{item.title}</h3><p class="timeline-place">{item.place}</p><p>{item.detail}</p>{item.logo && <img class="experience-logo" src={item.logo} alt={item.logoAlt} width="1200" height="180" loading="lazy" />}</article>)}
     </div>
   </section>
 

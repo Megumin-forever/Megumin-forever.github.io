@@ -328,6 +328,8 @@ button {font:inherit}
 
 /* Migration additions only: typography, colors, glow and SVG above are preserved. */
 .education-entry {position:relative}
+.experience-logo {display:block; width:min(400px, 100%); height:auto; margin-top:14px}
+:root[data-theme='dark'] .experience-logo {box-sizing:border-box; background:white; padding:8px; border-radius:10px}
 .education-logo {display:block; max-height:62px; max-width:205px; width:auto; object-fit:contain; object-position:left center; margin-top:14px}
 .empty-state {display:block; padding:25px 0; font-size:14px; color:var(--subtext)}
 .publication-citation {font-size:13px; padding:18px 20px; border-radius:16px; border:1px solid var(--line); background:var(--panel); overflow-wrap:anywhere}
