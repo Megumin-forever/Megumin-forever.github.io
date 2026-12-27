@@ -147,5 +147,6 @@ const altEn = new URL(localeUrls?.en ?? pageUrl('en', page), Astro.site ?? Astro
       document.addEventListener('astro:page-load', initPage);
       document.addEventListener('astro:before-swap', () => disposePage?.());
     </script>
+    <script is:inline defer src="/live2d/megumin-mini.js" data-size="165" data-mobile="90" data-side="right" data-edge="18" data-bottom="16"></script>
   </body>
 </html>
