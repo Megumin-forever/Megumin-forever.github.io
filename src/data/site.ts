@@ -19,7 +19,7 @@ export const profile = {
   github: 'https://github.com/Megumin-forever',
   scholar: 'https://scholar.google.com/citations?user=HCiD6-MAAAAJ',
   cvUrl: '', // 仅在确认有真实 PDF 时设置
-  avatar: `${oldSite}/images/R.jpg`,
+  avatar: '/images/megumin.jpg',
   researchAreas: ['LLM', 'Diffusion Models', 'AI Agents', 'Agent RSI'],
   headline: '一名人工智能专业的学生。',
   summary: '一名人工智能专业的学生。',
