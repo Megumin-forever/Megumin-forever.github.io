@@ -178,7 +178,7 @@ button {font:inherit}
 .timeline-entry p,.education-entry p {color:var(--subtext); margin:0; font-size:12px}
 .timeline-entry p.item-date,.education-entry p.item-date {color:var(--accent)}
 .timeline-place {font-weight:600; color:var(--text)!important; padding-bottom:5px}
-.education-entry {padding:0 0 24px; margin:0 0 25px; border-bottom:1px dashed var(--line)}
+.education-entry + .education-entry {padding-top:25px; margin-top:24px; border-top:1px dashed var(--line)}
 .skills-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:22px 0 4px}
 .skill-card {border:1px solid var(--line); border-radius:15px; padding:17px 15px; background:var(--panel)}
 .skill-card h4 {font-size:13px; margin:0 0 11px}
