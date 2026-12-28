@@ -10,7 +10,6 @@
   const clamp = (x,lo,hi) => Math.max(lo,Math.min(x,hi));
   const value = (name,otherwise,lo,hi) => cfg[name] != null && Number.isFinite(+cfg[name]) ? clamp(+cfg[name],lo,hi) : otherwise;
   const desktop = value('size',136,56,360), mobile = value('mobile',92,48,220);
-  let side=cfg.side==='left'?'left':'right', folded=false;
   const patch=cfg.patch==='true';
   const bottom = value('bottom',12,0,500), edge = value('edge',14,0,300);
   const small = matchMedia('(max-width: 640px)'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,8 +41,8 @@
     const id=k=>root.getElementById(k),pet=id('pet'),hint=id('hint'),fold=id('fold');
     const canvas=pet.firstElementChild,ctx=canvas.getContext('2d');
     if(!ctx)return;
-    let closed=false,drag=null,size=0;
-    let x=0,y=0,tx=0,ty=0,seen=0,blink=2,clock=0,tap=-20,n=-1,frame,prev=0,timer;
+    let side=cfg.side==='left'?'left':'right',closed=false,drag=null,size=0;
+    let x=0,y=0,tx=0,ty=0,seen=0,blink=2,clock=0,tap=-20,n=0,frame,prev=0,timer;
     const quotes = english
       ? ['Explosion!', 'Have you checked my publications?', 'May your loss keep decreasing!', 'Out of memory again?']
       : ['Explosion！', '今天也要好好做科研哦！', '又在训练大模型了吗？', '显存不足也是一种爆裂魔法！', '要看看我的论文吗？'];
@@ -62,12 +61,22 @@
     // 图层以帽子和靴子的实际位置对齐。头绕脖子转动，身体以鞋底为支点。
     const oval=(x,y,rx,ry,color)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()};
     const path=(d,color,stroke=0)=>{const shape=new Path2D(d);if(stroke){ctx.strokeStyle=color;ctx.lineWidth=stroke;ctx.lineCap='round';ctx.stroke(shape)}else{ctx.fillStyle=color;ctx.fill(shape)}};
-    function eye(open,happy,other){
+    const ease=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
+    function eye(open,other,landing){
       ctx.save();
       if(other){ctx.translate(1000,0);ctx.scale(-1,1)}
       ctx.save();
-      path('M385 552 Q420 536 469 559 L474 601 454 636 408 635 384 593Z','#fbdcc2');
-      ctx.translate(425,594);ctx.scale(1,open);ctx.translate(-425,-594);
+      if(landing)path('M385 552 Q420 536 469 559 L474 594 Q474 623 454 636 Q426 639 404 634 Q385 624 383 592Z','#fadac2');
+      else path('M385 552 Q420 536 469 559 L474 601 454 636 408 635 384 593Z','#fbdcc2');
+      const lid=598-open*42;
+      const lash='M386 '+lid+' Q424 '+(lid-13)+' 464 '+(lid+open*9);
+      if(landing){
+        // 着地时眼睑遮住虹膜，红眼和高光保持原来的大小。
+        const bottom=598+39*open;
+        ctx.clip(new Path2D(lash+' Q465 '+bottom+' 427 '+bottom+' Q386 '+bottom+' 386 '+lid+'Z'));
+      }else{
+        ctx.translate(425,594);ctx.scale(1,open);ctx.translate(-425,-594);
+      }
       if(open>.09){
         path('M385 561 Q425 547 465 570 Q467 642 421 632 Q387 625 385 561Z','#fffaf4');
         ctx.save();ctx.clip(new Path2D('M385 561 Q425 547 465 570 Q467 642 421 632 Q387 625 385 561Z'));
@@ -76,13 +85,12 @@
         oval(cx,cy-1,5,11,'#f65b59');oval(cx+(other?14:-14),cy-14,7,7,'#fff');ctx.restore();
       }
       ctx.restore();
-      let lid=598-open*42;
-      path('M386 '+lid+' Q424 '+(lid-(happy?29:13))+' 464 '+(lid+open*9),'#311e21',12);
+      path(lash,'#311e21',12);
       ctx.restore();
     }
-    function face(open,happy){
-      eye(open,happy,false);
-      if(!patch)eye(open,happy,true);
+    function face(open,smile,landing){
+      eye(open,false,landing);
+      if(!patch)eye(open,true,landing);
       else{
         const d='M529 564Q529 547 545 547L592 547 626 568 626 625Q601 652 579 654Q548 646 529 623Z';
         path(d,'#ffb647');path(d,'#341b20',5);
@@ -91,22 +99,38 @@
         const cross='M580 567V626M550 596H610';
         path(cross,'#382127',17);path(cross,'#fff8e9',10)
       }
-      if(happy){oval(504,679,31,16,'#fbdcc2');path('M481 672 Q503 681 526 672 Q506 712 481 672','#54212b');oval(504,684,11,5,'#ff7874')}
+      if(smile>0){
+        ctx.save();
+        ctx.globalAlpha=Math.min(1,smile*4);
+        oval(504,679,34,15,'#fadac2');
+        ctx.translate(504,674);
+        ctx.scale(.86+.14*smile,1);
+        const lower=13+27*smile;
+        const mouth=new Path2D('M-28 -3 Q0 9 28 -3 Q0 '+lower+' -28 -3Z');
+        ctx.fillStyle='#54212b';ctx.fill(mouth);ctx.clip(mouth);
+        oval(0,6+10*smile,15,7*smile,'#ff8280');
+        ctx.restore();
+      }
     }
     function repaint(){
       const age=clock-tap,quiet=reduced.matches;
-      const hop=quiet?0:Math.sin(Math.PI*clamp(age/.57,0,1));
-      const happy=age<1.08;
-      const open=quiet?1:clamp(Math.abs(clock-blink)*8,.02,1);
-      const tilt=quiet?0:x*.108+hop*.17;
+      const flight=.57,landed=age-flight;
+      const hop=quiet||landed>=0?0:Math.sin(Math.PI*age/flight);
+      const smile=quiet?Number(age<1.08):ease(age/.13)*(1-ease((age-.84)/.24));
+      const landing=!quiet&&landed>=0&&landed<.24;
+      const open=quiet||landed<0?1:landing
+        ?1-ease(landed/.07)+ease((landed-.115)/.125)
+        :clamp(Math.abs(clock-blink)*8,.02,1);
+      // 腾空时保持直立，落地后逐渐恢复鼠标带动的倾斜。
+      const lean=quiet?0:x*ease(landed/.18);
       ctx.setTransform(canvas.width/1661.6,0,0,canvas.height/1929.6,canvas.width/2,canvas.height*1.39/1.44);
       ctx.clearRect(-840,-1870,1680,1940);
       if(!quiet)oval(0,1,224-hop*59,24,'#2d133027');
-      ctx.save();ctx.translate(0,-hop*152);ctx.rotate(quiet?0:x*.019);
+      ctx.save();ctx.translate(0,-hop*152);ctx.rotate(lean*.019);
       ctx.drawImage(pictures[1],1094-1399,82-832,616,770);
-      ctx.translate(quiet?0:x*17,-715+(quiet?0:y*18));ctx.rotate(tilt);ctx.translate(-509,-720);
+      ctx.translate(quiet?0:x*17,-715+(quiet?0:y*18));ctx.rotate(lean*.108);ctx.translate(-509,-720);
       ctx.drawImage(pictures[0],40,94,948,684);
-      face(happy ? .03 : open,happy);
+      face(open,smile,landing);
       ctx.restore();
       if(age<.94&&!quiet){
         const a=age/.94;
@@ -133,12 +157,14 @@
     }
     function start(){cancelAnimationFrame(frame);prev=performance.now();repaint();frame=requestAnimationFrame(tick)}
     function speak(){
-      n = (n + 1 + Math.floor(Math.random() * (quotes.length - (n < 0 ? 0 : 1)))) % quotes.length;
-      tap=clock;hint.textContent=quotes[n];hint.classList.add('on');repaint();
+      tap=clock;
+      // 将下一次待机眨眼推迟，避免与落地眨眼重叠。
+      blink=clock+2.8+Math.random()*3.4;
+      hint.textContent=quotes[n++%quotes.length];hint.classList.add('on');repaint();
       clearTimeout(timer);timer=setTimeout(()=>{hint.classList.remove('on');hint.textContent='';tap=-20;repaint()},2100);
     }
     function collapse(){
-      closed=!closed;folded=closed;pet.hidden=closed;hint.hidden=closed;fold.classList.toggle('closed',closed);
+      closed=!closed;pet.hidden=closed;hint.hidden=closed;fold.classList.toggle('closed',closed);
       fold.textContent=closed?'✦':'−';fold.title=closed?showLabel:hideLabel;fold.setAttribute('aria-label',fold.title);
       clearTimeout(timer);hint.classList.remove('on');hint.textContent='';tap=-20;start()
     }
@@ -175,8 +201,7 @@
     reduced.addEventListener('change',start,opts);
     host.destroy=()=>{clearTimeout(timer);cancelAnimationFrame(frame);controller.abort();host.remove()};
     document.addEventListener('astro:before-swap',host.destroy,{once:true,signal:controller.signal});
-    layout();
-    if(folded) collapse(); else start();
+    layout();start();
   }
   Promise.all(pictures.map(im=>im.decode())).then(()=>{
     document.addEventListener('astro:after-swap',mount);

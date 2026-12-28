@@ -1,0 +1,220 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary "个人资料" [ref=e3]:
+      - generic [ref=e4]:
+        - img "Megumin的头像" [ref=e6]
+        - generic [ref=e8]:
+          - paragraph [ref=e9]: ACADEMIC PORTFOLIO
+          - heading "Megumin" [level=2] [ref=e11]
+          - paragraph [ref=e12]: Chengxun Jin
+          - paragraph [ref=e13]: 人工智能专业本科生
+        - paragraph [ref=e16]: 吉林大学 · 人工智能学院
+        - paragraph [ref=e18]: 研究方向 / RESEARCH
+        - generic [ref=e19]:
+          - generic [ref=e20]: LLM
+          - generic [ref=e21]: Diffusion Models
+          - generic [ref=e22]: AI Agents
+          - generic [ref=e23]: Agent RSI
+        - paragraph [ref=e25]: 联系方式 / LINKS
+        - generic [ref=e26]:
+          - link "GitHub ↗" [ref=e27] [cursor=pointer]:
+            - /url: https://github.com/Megumin-forever
+          - link "Google Scholar ↗" [ref=e28] [cursor=pointer]:
+            - /url: https://scholar.google.com/citations?user=HCiD6-MAAAAJ
+      - paragraph [ref=e29]: ✳ Designed with clarity and curiosity
+    - main [ref=e30]:
+      - generic [ref=e31]:
+        - link "Megumin — Home" [ref=e32] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e33]: ✳
+          - text: MEGUMIN/AI
+        - navigation "主要导航" [ref=e34]:
+          - link "首页" [ref=e35] [cursor=pointer]:
+            - /url: /
+          - link "代表论文" [ref=e36] [cursor=pointer]:
+            - /url: /publications/
+          - link "简历" [ref=e37] [cursor=pointer]:
+            - /url: /cv/
+          - link "博客" [ref=e38] [cursor=pointer]:
+            - /url: /blog/
+        - navigation "语言" [ref=e39]:
+          - link "中" [ref=e40] [cursor=pointer]:
+            - /url: /
+          - generic [aria-hidden] [ref=e41]: /
+          - link "EN" [ref=e42] [cursor=pointer]:
+            - /url: /en/
+        - button "切换深色模式" [ref=e43] [cursor=pointer]:
+          - generic [ref=e44]: ◐
+      - generic [ref=e46]:
+        - paragraph [ref=e47]: AI · RESEARCH · ENGINEERING
+        - heading "Hi, I'm Megumin." [level=1] [ref=e49]: Hi, I'm
+        - generic [ref=e52]: INTERESTS /
+        - generic [ref=e54]:
+          - generic [ref=e55]: LLM
+          - generic [ref=e56]: Diffusion Models
+          - generic [ref=e57]: AI Agents
+          - generic [ref=e58]: Agent RSI
+        - generic [ref=e59]:
+          - link "查看论文 ↗" [ref=e60] [cursor=pointer]:
+            - /url: "#publications"
+            - text: 查看论文
+            - generic [ref=e61]: ↗
+          - link "了解我的经历 →" [ref=e62] [cursor=pointer]:
+            - /url: /cv/
+            - text: 了解我的经历
+            - generic [ref=e63]: →
+        - generic [ref=e64]:
+          - text: LEARNING · BUILDING · EXPLORING
+          - generic [ref=e66]: ↗
+      - generic [ref=e67]:
+        - generic [ref=e68]:
+          - generic [ref=e69]: 01 / INTRODUCTION
+          - heading [level=2] [ref=e70]:
+            - text: 关于我
+            - emphasis [ref=e71]: About
+        - paragraph [ref=e72]:
+          - text: 你好，我是金成勋，目前在
+          - generic [ref=e73]: 吉林大学
+          - text: 人工智能学院攻读人工智能专业本科，同时在
+          - generic [ref=e74]: 清华大学
+          - text: 开展科研实习。我将于 2027 年进入
+          - generic [ref=e75]: 清华大学
+          - text: 攻读硕士学位。我的研究与实践方向包括大语言模型后训练、扩散模型后训练、AI Agents 和 Agent 递归自我改进（RSI）。
+        - generic [ref=e76]:
+          - generic [ref=e77]: LLM
+          - generic [ref=e78]: Diffusion Models
+          - generic [ref=e79]: AI Agents
+          - generic [ref=e80]: Agent RSI
+      - generic [ref=e81]:
+        - generic [ref=e82]:
+          - generic [ref=e83]: 02 / UPDATES
+          - heading [level=2] [ref=e84]:
+            - text: 最新动态
+            - emphasis [ref=e85]: News
+        - generic [ref=e86]:
+          - generic [ref=e87]:
+            - generic [ref=e88]: 2026.09.25
+            - paragraph [ref=e89]:
+              - text: 我们的两篇论文 AHZO 与 QC-A2S 被
+              - strong [ref=e90]: NeurIPS 2026
+              - text: 录用。
+              - link "查看 ↗" [ref=e91] [cursor=pointer]:
+                - /url: /publications/
+          - generic [ref=e92]:
+            - generic [ref=e93]: 2026.05.09
+            - paragraph [ref=e94]: 获邀参加于 2026 年 5 月 15 日举行的清华大学人工智能学院大学生学术交流日。
+          - generic [ref=e95]:
+            - generic [ref=e96]: 2026.05.01
+            - paragraph [ref=e97]:
+              - text: 我们的论文 LOZO+ 被
+              - strong [ref=e98]: ICML 2026
+              - text: 录用。
+              - link "查看 ↗" [ref=e99] [cursor=pointer]:
+                - /url: /publications/
+      - generic [ref=e100]:
+        - generic [ref=e101]:
+          - generic [ref=e102]: 03 / RESEARCH
+          - heading [level=2] [ref=e103]:
+            - text: 代表论文
+            - emphasis [ref=e104]: Publications
+        - paragraph [ref=e105]: 以下为已录用的论文
+        - generic [ref=e106]:
+          - article [ref=e107]:
+            - link [ref=e108] [cursor=pointer]:
+              - /url: /images/QC-A2S-NeurIPS-2026-poster.png
+              - img "Achieve Latency-Efficient Temporal-Coding Spiking LLMs via Discretization-Aware Conversion — Paper preview" [ref=e109]
+            - generic [ref=e110]:
+              - paragraph [ref=e111]: NeurIPS 2026
+              - heading "Achieve Latency-Efficient Temporal-Coding Spiking LLMs via Discretization-Aware Conversion" [level=3] [ref=e112]
+              - paragraph [ref=e113]:
+                - text: Jinjie Fang, Tianxing Man,
+                - strong [ref=e114]: Chengxun Jin
+                - text: ", Xiao Du, Haozhen Zhang, Yi Chang and Bin Gu"
+              - paragraph [ref=e115]: 研究时间编码脉冲大语言模型的低延迟转换。
+              - generic [ref=e116]:
+                - generic [ref=e117]: NeurIPS 2026
+                - generic [ref=e118]: CCF-A
+              - link "论文详情 ↗" [ref=e120] [cursor=pointer]:
+                - /url: /publication/2026-09-25-QCA2S-NeurIPS-2026/
+          - article [ref=e121]:
+            - link [ref=e122] [cursor=pointer]:
+              - /url: /images/AHZO-NeurIPS-2026-poster.png
+              - img "Towards Identifying Dominant Low-Rank Subspaces in Zeroth-Order Fine-Tuning — Paper preview" [ref=e123]
+            - generic [ref=e124]:
+              - paragraph [ref=e125]: NeurIPS 2026
+              - heading "Towards Identifying Dominant Low-Rank Subspaces in Zeroth-Order Fine-Tuning" [level=3] [ref=e126]
+              - paragraph [ref=e127]:
+                - text: Jinjie Fang,
+                - strong [ref=e128]: Chengxun Jin
+                - text: ", Yi Chang, and Bin Gu"
+              - paragraph [ref=e129]: 研究大语言模型零阶微调中的主导低秩子空间。
+              - generic [ref=e130]:
+                - generic [ref=e131]: NeurIPS 2026
+                - generic [ref=e132]: CCF-A
+              - link "论文详情 ↗" [ref=e134] [cursor=pointer]:
+                - /url: /publication/2026-09-25-AHZO-NeurIPS-2026/
+          - article [ref=e135]:
+            - link [ref=e136] [cursor=pointer]:
+              - /url: /images/icml2026_paper.png
+              - 'img "LOZO+: Provably Efficient Zeroth-Order Fine-Tuning via Greedy Low-Rank Subspace Selection — Paper preview" [ref=e137]'
+            - generic [ref=e138]:
+              - paragraph [ref=e139]: ICML 2026
+              - 'heading "LOZO+: Provably Efficient Zeroth-Order Fine-Tuning via Greedy Low-Rank Subspace Selection" [level=3] [ref=e140]'
+              - paragraph [ref=e141]:
+                - text: Jinjie Fang,
+                - strong [ref=e142]: Chengxun Jin
+                - text: ", Tianxing Man, Yi Chang, and Bin Gu"
+              - paragraph [ref=e143]: 贪心低秩子空间选择的大语言模型零阶微调方法。
+              - generic [ref=e144]:
+                - generic [ref=e145]: ICML 2026
+                - generic [ref=e146]: CCF-A
+              - link "论文详情 ↗" [ref=e148] [cursor=pointer]:
+                - /url: /publication/2026-05-01-lozo-plus-icml-2026/
+        - link "代表论文 ↗" [ref=e149] [cursor=pointer]:
+          - /url: /publications/
+          - text: 代表论文
+          - generic [ref=e150]: ↗
+      - generic [ref=e151]:
+        - generic [ref=e152]:
+          - generic [ref=e153]: 04 / JOURNEY
+          - heading [level=2] [ref=e154]:
+            - text: 科研经历
+            - emphasis [ref=e155]: Experience
+        - article [ref=e157]:
+          - paragraph [ref=e159]: 2026 年 — 至今
+          - heading "科研实习生" [level=3] [ref=e160]
+          - paragraph [ref=e161]: 清华大学
+          - paragraph [ref=e162]: 在清华大学开展科研实习。
+          - img "清华大学电子工程系" [ref=e163]
+      - generic [ref=e164]:
+        - generic [ref=e165]:
+          - generic [ref=e166]: 05 / BACKGROUND
+          - heading [level=2] [ref=e167]:
+            - text: 教育经历
+            - emphasis [ref=e168]: Education
+        - generic [ref=e169]:
+          - text: 2027 年起
+          - heading "硕士" [level=3] [ref=e170]
+          - paragraph [ref=e171]: 清华大学
+          - img "清华大学"
+        - generic [ref=e172]:
+          - text: 2023 年 — 至今
+          - heading "本科" [level=3] [ref=e173]
+          - paragraph [ref=e174]: 吉林大学 · 人工智能学院
+          - paragraph [ref=e175]: GPA 3.89/4.0 · 平均分 92/100 · 排名 1/71
+          - img "吉林大学 · 人工智能学院"
+      - generic [ref=e176]:
+        - generic [ref=e177]: LET’S CONNECT
+        - heading "欢迎交流与合作。" [level=2] [ref=e178]
+        - paragraph [ref=e179]: 科研交流与项目讨论，可通过 GitHub 联系我。
+        - link "前往 GitHub ↗" [ref=e180] [cursor=pointer]:
+          - /url: https://github.com/Megumin-forever
+          - text: 前往 GitHub
+          - generic [ref=e181]: ↗
+      - generic [ref=e182]:
+        - text: © 2026 · 使用 Astro 构建 ·
+        - link "返回首页 ↑" [ref=e183] [cursor=pointer]:
+          - /url: /
+  - generic:
+    - button "和惠惠互动，拖动可以换边" [ref=e184] [cursor=pointer]
+    - status
