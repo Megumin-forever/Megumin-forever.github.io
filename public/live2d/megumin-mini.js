@@ -121,14 +121,14 @@
       const open=quiet||landed<0?1:landing
         ?1-ease(landed/.07)+ease((landed-.115)/.125)
         :clamp(Math.abs(clock-blink)*8,.02,1);
-      // 腾空时保持直立，落地后逐渐恢复鼠标带动的倾斜。
-      const lean=quiet?0:x*ease(landed/.18);
+      // 头部最多转 1.5°，斜向看时再减小角度；头绕颈部固定支点转动。
+      const turn=quiet?0:(Math.PI/120)*x*ease(landed/.18)/Math.max(1,Math.hypot(x,y));
       ctx.setTransform(canvas.width/1661.6,0,0,canvas.height/1929.6,canvas.width/2,canvas.height*1.39/1.44);
       ctx.clearRect(-840,-1870,1680,1940);
       if(!quiet)oval(0,1,224-hop*59,24,'#2d133027');
-      ctx.save();ctx.translate(0,-hop*152);ctx.rotate(lean*.019);
+      ctx.save();ctx.translate(0,-hop*152);
       ctx.drawImage(pictures[1],1094-1399,82-832,616,770);
-      ctx.translate(quiet?0:x*17,-715+(quiet?0:y*18));ctx.rotate(lean*.108);ctx.translate(-509,-720);
+      ctx.translate(0,-715);ctx.rotate(turn);ctx.translate(-509,-720);
       ctx.drawImage(pictures[0],40,94,948,684);
       face(open,smile,landing);
       ctx.restore();
