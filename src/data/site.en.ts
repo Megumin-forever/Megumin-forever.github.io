@@ -52,17 +52,26 @@ export const experienceEn = sourceExperience.map((exp) => ({
   ...exp, period: '2026 — Present', title: 'Research Intern', place: 'Tsinghua University', detail: 'Research internship at Tsinghua University.', logoAlt: 'Department of Electronic Engineering, Tsinghua University',
 }));
 
-const awardNames: Record<string, string> = {
-  'national-scholarship': 'China National Scholarship',
-  'excellent-2025': 'University Excellent Student',
-  'excellent-2024': 'University Excellent Student',
-  'first-class': 'First Class Scholarship',
+const awardTranslations: Record<string, { name: string; issuer?: string; description?: string }> = {
+  'national-scholarship': {
+    name: 'China National Scholarship',
+    issuer: 'Ministry of Education of the People’s Republic of China',
+    description: 'The highest-level national scholarship awarded to outstanding undergraduate students in China.',
+  },
+  'academic-role-model': {
+    name: 'China National Scholarship Academic Role Model',
+    issuer: 'School of Artificial Intelligence, Jilin University',
+    description: 'Selected from among National Scholarship recipients across Jilin University.',
+  },
+  'excellent-2025': { name: 'University Excellent Student' },
+  'excellent-2024': { name: 'University Excellent Student' },
+  'first-class': { name: 'First Class Scholarship' },
 };
 export const awardsEn = sourceAwards.map((award) => ({
   ...award,
-  name: awardNames[award.id] ?? award.name,
-  issuer: award.id === 'national-scholarship' ? 'Ministry of Education of the People’s Republic of China' : 'Jilin University',
-  description: award.id === 'national-scholarship' ? 'The highest-level national scholarship awarded to outstanding undergraduate students in China.' : '',
+  issuer: 'Jilin University',
+  description: '',
+  ...awardTranslations[award.id],
 }));
 export const skillsEn = sourceSkills;
 export const postsEn = sourcePosts;

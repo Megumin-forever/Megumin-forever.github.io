@@ -120,6 +120,7 @@ export const experience = [
 
 export const awards = [
   { id: 'national-scholarship', period: '2025–2026', name: '国家奖学金', issuer: '中华人民共和国教育部', description: '中国高校本专科学生能够获得的，荣誉等级最高的国家级奖学金。' },
+  { id: 'academic-role-model', period: '2025–2026', name: '国家奖学金励学标兵', issuer: '吉林大学人工智能学院', description: '从全校国家奖学金获得者中评选产生。' },
   { id: 'excellent-2025', period: '2025–2026', name: '校优秀学生', issuer: '吉林大学', description: '' },
   { id: 'excellent-2024', period: '2024–2025', name: '校优秀学生', issuer: '吉林大学', description: '' },
   { id: 'first-class', period: '2024–2025', name: '一等奖学金', issuer: '吉林大学', description: '' },
